@@ -93,7 +93,7 @@ All scores below come from unmodified official upstream scorers running pure-CPU
 <p align="center">
   <img src="assets/arabic-misraj-benchmark.svg" alt="Arabic Document OCR — Misraj/Misraj-DocOCR MARS Score" width="880" />
 </p>
-<p align="center"><sub><strong>#1 pure-CPU on Arabic:</strong> Beats <code>absir-v1.1</code> (631M GPU), Azure AI Document Intelligence, <code>Dots.ocr</code> (3B GPU), <code>waraqa</code>, GPT-5, and <code>Qwen2.5-VL-32B</code> on unmodified <code>nuqta_score.py</code>.</sub></p>
+<p align="center"><sub><strong>#1 pure-CPU on Arabic:</strong> Beats <code>absir-v1.1</code> (631M GPU), Azure AI Document Intelligence, <code>Dots.ocr</code> (3B GPU), <code>waraqa</code>, GPT-5, and <code>Qwen2.5-VL-32B</code> on unmodified <code>nuqta_score.py</code>. Also shown: optional GPU escalation VLM fine-tunes by loay — <a href="https://huggingface.co/loay/Arabic-OCR-LightOnOCR-3-0.8B"><code>Arabic-OCR-LightOnOCR-3-0.8B</code></a> (<code>73.98</code> MARS) and <a href="https://huggingface.co/loay/Arabic-OCR-Nemotron-3.5-Parse"><code>Arabic-OCR-Nemotron-3.5-Parse</code></a> (<code>69.87</code> MARS).</sub></p>
 
 <p align="center">
   <img src="assets/mdpbench-benchmark.svg" alt="17-Language MDPBench — Digital Scans vs All Pages" width="880" />
