@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="BHL Historical Books Benchmark — Body Reading CER (lower is better)">
+  <rect width="920" height="500" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="36" y="42" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="700" fill="#0f172a">Historical Books OCR: finebooks/bhl-impact-gt (2,165 pages)</text>
+  <text x="36" y="65" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" fill="#475569">Body Reading CER (lower is better) · Frozen bhl-ocr-eval scorer (norm=2026-11-30a) · Pure-CPU ONNX vs. GPU VLMs</text>
+
+  <!-- Grid lines (chart x: 270..830 => width 560 for CER 0.00..0.075 => 7466.67 px/unit) -->
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="270" y1="88" x2="270" y2="442"/>
+    <line x1="344.7" y1="88" x2="344.7" y2="442"/>
+    <line x1="419.3" y1="88" x2="419.3" y2="442"/>
+    <line x1="494.0" y1="88" x2="494.0" y2="442"/>
+    <line x1="568.7" y1="88" x2="568.7" y2="442"/>
+    <line x1="643.3" y1="88" x2="643.3" y2="442"/>
+    <line x1="718.0" y1="88" x2="718.0" y2="442"/>
+    <line x1="792.7" y1="88" x2="792.7" y2="442"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="270" y="460">0.00</text>
+    <text x="344.7" y="460">0.01</text>
+    <text x="419.3" y="460">0.02</text>
+    <text x="494.0" y="460">0.03</text>
+    <text x="568.7" y="460">0.04</text>
+    <text x="643.3" y="460">0.05</text>
+    <text x="718.0" y="460">0.06</text>
+    <text x="792.7" y="460">0.07</text>
+  </g>
+
+  <!-- Bars (y step 31, bar height 21) -->
+  <!-- 1. Chandra-OCR-2: 0.0213 => w=159.0 -->
+  <text x="258" y="109" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">Chandra-OCR-2 (5.3B GPU)</text>
+  <rect x="270" y="94" width="159.0" height="21" rx="4" fill="#94a3b8"/>
+  <text x="437" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0213</text>
+
+  <!-- 2. PaddleOCR-VL-1.8: 0.0236 => w=176.2 -->
+  <text x="258" y="140" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">PaddleOCR-VL-1.8 (0.96B GPU)</text>
+  <rect x="270" y="125" width="176.2" height="21" rx="4" fill="#94a3b8"/>
+  <text x="454" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0236</text>
+
+  <!-- 3. PG-OCR Multilingual v2.2.0: 0.0257 => w=191.9 -->
+  <rect x="20" y="153" width="880" height="29" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="258" y="172" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="end">PG-OCR v2.2.0 (51.5 MB CPU)</text>
+  <rect x="270" y="157" width="191.9" height="21" rx="4" fill="#2563eb"/>
+  <text x="470" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#1d4ed8">0.0257  (#3 overall · #1 pure-CPU)</text>
+
+  <!-- 4. Granite Docling V2 2B: 0.0302 => w=225.5 -->
+  <text x="258" y="203" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">Granite Docling V2 (2.7B GPU)</text>
+  <rect x="270" y="188" width="225.5" height="21" rx="4" fill="#94a3b8"/>
+  <text x="503" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0302</text>
+
+  <!-- 5. LightOnOCR-3-4B: 0.0307 => w=229.2 -->
+  <text x="258" y="234" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">LightOnOCR-3-4B (4.5B GPU)</text>
+  <rect x="270" y="219" width="229.2" height="21" rx="4" fill="#94a3b8"/>
+  <text x="507" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0307</text>
+
+  <!-- 6. kraken PP-OCRv6: 0.0338 => w=252.4 -->
+  <text x="258" y="265" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">kraken PP-OCRv6 (15.9M CPU)</text>
+  <rect x="270" y="250" width="252.4" height="21" rx="4" fill="#64748b"/>
+  <text x="530" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0338</text>
+
+  <!-- 7. olmOCR-2: 0.0370 => w=276.3 -->
+  <text x="258" y="296" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">olmOCR-2 (8.3B GPU)</text>
+  <rect x="270" y="281" width="276.3" height="21" rx="4" fill="#94a3b8"/>
+  <text x="554" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0370</text>
+
+  <!-- 8. LiteParse + OCRia-nano-1: 0.0462 => w=345.0 -->
+  <text x="258" y="327" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">LiteParse + OCRia-nano-1 (CPU)</text>
+  <rect x="270" y="312" width="345.0" height="21" rx="4" fill="#64748b"/>
+  <text x="623" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0462</text>
+
+  <!-- 9. GLM-OCR: 0.0527 => w=393.5 -->
+  <text x="258" y="358" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">GLM-OCR (1.3B GPU)</text>
+  <rect x="270" y="343" width="393.5" height="21" rx="4" fill="#94a3b8"/>
+  <text x="671" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0527</text>
+
+  <!-- 10. Tesseract 5: 0.0642 => w=479.4 -->
+  <text x="258" y="389" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">Tesseract 5 (CPU)</text>
+  <rect x="270" y="374" width="479.4" height="21" rx="4" fill="#64748b"/>
+  <text x="757" y="389" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0642</text>
+
+  <!-- 11. Qwen3.5-9B: 0.0704 => w=525.7 -->
+  <text x="258" y="420" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#1e293b" text-anchor="end">Qwen3.5-9B (9.6B GPU)</text>
+  <rect x="270" y="405" width="525.7" height="21" rx="4" fill="#94a3b8"/>
+  <text x="804" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0704</text>
+
+  <!-- Legend -->
+  <rect x="270" y="473" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="288" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">PG-OCR (Pure CPU)</text>
+  <rect x="418" y="473" width="12" height="12" rx="2" fill="#64748b"/>
+  <text x="436" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">Other CPU Engines</text>
+  <rect x="562" y="473" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="580" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">GPU VLMs (0.96B–9.6B)</text>
+  <text x="884" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#64748b" text-anchor="end">board-2026-12-15 · unofficial PG-OCR local run</text>
+</svg>

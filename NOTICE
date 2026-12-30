@@ -1,0 +1,22 @@
+PG-OCR (Pretty Good OCR)
+Copyright 2026 loay
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This distribution includes or derives runtime model architectures from the
+following upstream Apache-2.0 open-source components:
+
+- PP-DocLayoutV4 (document layout analysis and reading-order architecture)
+  PaddlePaddle (Apache-2.0)
+
+- TableFormerV2 (table structure recognition and OTSL grid architecture)
+  Docling / IBM Research (Apache-2.0)
+
+- SLANet+ (lightweight fallback table structure recognition)
+  RapidAI / PaddlePaddle (Apache-2.0)
+
+- RT-DETRv2 (fallback document layout analysis architecture)
+  Peking University (Apache-2.0)
+
+- timm (MobileNetV3 / MobileNetV4 vision backbone architectures)
+  Ross Wightman / Hugging Face (Apache-2.0)

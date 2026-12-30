@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pretty Good OCR icon">
+  <defs>
+    <!-- Luminous Curb-style studio spotlight in warm archival parchment & stone grey-brown -->
+    <radialGradient id="archivalSpotlight" cx="50%" cy="44%" r="68%" fx="50%" fy="40%">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="50%" stop-color="#EFE8DA"/>
+      <stop offset="100%" stop-color="#D4C9B6"/>
+    </radialGradient>
+
+    <!-- Subtle inner sheen on icon tile -->
+    <linearGradient id="tileRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#8C7D68" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- Deep espresso-charcoal eyewear finish -->
+    <linearGradient id="frameMetal" gradientUnits="userSpaceOnUse" x1="0" y1="185" x2="0" y2="330">
+      <stop offset="0%" stop-color="#3A332C"/>
+      <stop offset="45%" stop-color="#1C1917"/>
+      <stop offset="100%" stop-color="#0F0D0C"/>
+    </linearGradient>
+
+    <!-- Warm translucent lens glass tint -->
+    <linearGradient id="lensGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.80"/>
+      <stop offset="55%" stop-color="#FAF6EE" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#EAE1D0" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <!-- Active OCR scan sweep glow (warm archival sepia-amber) -->
+    <linearGradient id="scanGlow" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#B45309" stop-opacity="0.24"/>
+      <stop offset="45%" stop-color="#D97706" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Horizontal scan beam gradients -->
+    <linearGradient id="scanBeamLeft" gradientUnits="userSpaceOnUse" x1="72" y1="274" x2="228" y2="274">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.3"/>
+      <stop offset="25%" stop-color="#B45309" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#D97706" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#B45309" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="scanBeamRight" gradientUnits="userSpaceOnUse" x1="284" y1="274" x2="440" y2="274">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.3"/>
+      <stop offset="25%" stop-color="#B45309" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#D97706" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#B45309" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <!-- Fading receding temple arm gradients -->
+    <linearGradient id="leftArmFade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#292524" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#292524" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="rightArmFade" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#292524" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#292524" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Dimensional drop shadow beneath glasses -->
+    <filter id="glassesShadow" x="-12%" y="-18%" width="124%" height="146%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#292118" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Exact Curb P3 lens clip paths -->
+    <clipPath id="leftLensClip">
+      <path d="M 152 190 C 197 190, 224 210, 223 248 C 222 296, 193 323, 150 323 C 107 323, 76 293, 76 246 C 76 208, 105 190, 152 190 Z"/>
+    </clipPath>
+    <clipPath id="rightLensClip">
+      <path d="M 360 190 C 315 190, 288 210, 289 248 C 290 296, 319 323, 362 323 C 405 323, 436 293, 436 246 C 436 208, 407 190, 360 190 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Luminous archival warm-paper tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#archivalSpotlight)" stroke="url(#tileRim)" stroke-width="3"/>
+
+  <!-- Subtle warm stone-grey optical corner hairlines -->
+  <g fill="none" stroke="#9C8F7C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+    <path d="M 74 114 L 74 90 C 74 82, 80 76, 88 76 L 112 76"/>
+    <path d="M 400 76 L 424 76 C 432 76, 438 82, 438 90 L 438 114"/>
+    <path d="M 74 398 L 74 422 C 74 430, 80 436, 88 436 L 112 436"/>
+    <path d="M 400 436 L 424 436 C 432 436, 438 430, 438 422 L 438 398"/>
+  </g>
+
+  <!-- Larry David / Curb top-bar glasses -->
+  <g filter="url(#glassesShadow)">
+    <!-- Subtle translucent glass lens bases -->
+    <path d="M 152 190 C 197 190, 224 210, 223 248 C 222 296, 193 323, 150 323 C 107 323, 76 293, 76 246 C 76 208, 105 190, 152 190 Z" fill="url(#lensGlass)"/>
+    <path d="M 360 190 C 315 190, 288 210, 289 248 C 290 296, 319 323, 362 323 C 405 323, 436 293, 436 246 C 436 208, 407 190, 360 190 Z" fill="url(#lensGlass)"/>
+
+    <!-- LEFT LENS: Receding temple arm + edge-to-edge multilingual script lines + active scan sweep -->
+    <g clip-path="url(#leftLensClip)">
+      <!-- Subtle receding temple arm behind glass -->
+      <path d="M 74 222 L 122 220 C 136 220, 143 229, 154 260" fill="none" stroke="url(#leftArmFade)" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- Radiant upward scan glow -->
+      <rect x="68" y="220" width="164" height="54" fill="url(#scanGlow)"/>
+
+      <!-- Highlighted recognized span -->
+      <rect x="116" y="246" width="76" height="17" rx="4.5" fill="#D97706" opacity="0.22"/>
+
+      <!-- Edge-to-edge printed & script lines ABOVE scan beam (sharp archival ink) -->
+      <g fill="#292524">
+        <!-- Row 1 -->
+        <rect x="82" y="211" width="38" height="6" rx="3" opacity="0.52"/>
+        <rect x="126" y="211" width="52" height="6" rx="3" opacity="0.72"/>
+        <rect x="184" y="211" width="34" height="6" rx="3" opacity="0.48"/>
+        <circle cx="152" cy="204" r="2.4" opacity="0.65"/>
+
+        <!-- Row 2 -->
+        <rect x="74" y="231" width="56" height="6" rx="3" opacity="0.78"/>
+        <rect x="136" y="231" width="28" height="6" rx="3" opacity="0.58"/>
+        <rect x="170" y="231" width="52" height="6" rx="3" opacity="0.78"/>
+
+        <!-- Row 3 (Active recognized line) -->
+        <rect x="74" y="251.5" width="36" height="6" rx="3" opacity="0.68"/>
+        <rect x="120" y="251.5" width="68" height="6" rx="3" fill="#92400E"/>
+        <rect x="196" y="251.5" width="30" height="6" rx="3" opacity="0.65"/>
+      </g>
+
+      <!-- Active OCR scan line -->
+      <line x1="72" y1="274" x2="228" y2="274" stroke="url(#scanBeamLeft)" stroke-width="3.4"/>
+      <line x1="72" y1="274" x2="228" y2="274" stroke="#FFFBEB" stroke-width="1.1" opacity="0.78"/>
+
+      <!-- Edge-to-edge script lines BELOW scan beam (unscanned, soft warm archival grey-brown) -->
+      <g fill="#9A8C7A" opacity="0.48">
+        <rect x="82" y="286" width="46" height="6" rx="3"/>
+        <rect x="134" y="286" width="62" height="6" rx="3"/>
+        <rect x="202" y="286" width="24" height="6" rx="3"/>
+        <rect x="96" y="305" width="34" height="6" rx="3"/>
+        <rect x="136" y="305" width="54" height="6" rx="3"/>
+      </g>
+
+      <!-- Crisp diagonal glass reflections on top -->
+      <polygon points="104,182 130,182 86,332 64,332" fill="#FFFFFF" opacity="0.40"/>
+      <polygon points="142,182 152,182 108,332 98,332" fill="#FFFFFF" opacity="0.22"/>
+    </g>
+
+    <!-- RIGHT LENS: Receding temple arm + flowing script lines + active scan sweep -->
+    <g clip-path="url(#rightLensClip)">
+      <!-- Subtle receding temple arm behind glass -->
+      <path d="M 438 222 L 390 220 C 376 220, 369 229, 358 260" fill="none" stroke="url(#rightArmFade)" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- Radiant upward scan glow -->
+      <rect x="280" y="220" width="164" height="54" fill="url(#scanGlow)"/>
+
+      <!-- Highlighted recognized span -->
+      <rect x="304" y="246" width="68" height="17" rx="4.5" fill="#D97706" opacity="0.22"/>
+
+      <!-- Edge-to-edge script lines ABOVE scan beam -->
+      <g fill="#292524">
+        <!-- Row 1 -->
+        <rect x="294" y="211" width="44" height="6" rx="3" opacity="0.56"/>
+        <rect x="344" y="211" width="38" height="6" rx="3" opacity="0.72"/>
+        <rect x="388" y="211" width="42" height="6" rx="3" opacity="0.50"/>
+        <circle cx="358" cy="204" r="2.2" opacity="0.65"/>
+        <circle cx="366" cy="204" r="2.2" opacity="0.65"/>
+
+        <!-- Row 2 -->
+        <rect x="288" y="231" width="34" height="6" rx="3" opacity="0.70"/>
+        <rect x="328" y="231" width="58" height="6" rx="3" opacity="0.80"/>
+        <rect x="392" y="231" width="44" height="6" rx="3" opacity="0.66"/>
+
+        <!-- Row 3 (Active recognized line) -->
+        <rect x="309" y="251.5" width="58" height="6" rx="3" fill="#92400E"/>
+        <rect x="376" y="251.5" width="36" height="6" rx="3" opacity="0.75"/>
+        <rect x="418" y="251.5" width="20" height="6" rx="3" opacity="0.58"/>
+        <circle cx="338" cy="264.5" r="2.2" fill="#92400E" opacity="0.85"/>
+      </g>
+
+      <!-- Active OCR scan line -->
+      <line x1="284" y1="274" x2="440" y2="274" stroke="url(#scanBeamRight)" stroke-width="3.4"/>
+      <line x1="284" y1="274" x2="440" y2="274" stroke="#FFFBEB" stroke-width="1.1" opacity="0.78"/>
+
+      <!-- Edge-to-edge script lines BELOW scan beam (unscanned) -->
+      <g fill="#9A8C7A" opacity="0.48">
+        <rect x="288" y="286" width="52" height="6" rx="3"/>
+        <rect x="346" y="286" width="44" height="6" rx="3"/>
+        <rect x="396" y="286" width="34" height="6" rx="3"/>
+        <rect x="314" y="305" width="58" height="6" rx="3"/>
+        <rect x="378" y="305" width="36" height="6" rx="3"/>
+      </g>
+
+      <!-- Crisp diagonal glass reflections on top -->
+      <polygon points="316,182 342,182 298,332 276,332" fill="#FFFFFF" opacity="0.40"/>
+      <polygon points="354,182 364,182 320,332 310,332" fill="#FFFFFF" opacity="0.22"/>
+    </g>
+
+    <!-- Signature single high top brow bar -->
+    <path d="M 140 189 Q 256 196 372 189" fill="none" stroke="url(#frameMetal)" stroke-width="5.8" stroke-linecap="round"/>
+    <!-- Metallic top specular highlight on brow bar -->
+    <path d="M 156 187.5 Q 256 194 356 187.5" fill="none" stroke="#FFF8EB" stroke-width="1.2" stroke-linecap="round" opacity="0.34"/>
+
+    <!-- Sleek P3 round-panto rims -->
+    <g fill="none" stroke="url(#frameMetal)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 152 190 C 197 190, 224 210, 223 248 C 222 296, 193 323, 150 323 C 107 323, 76 293, 76 246 C 76 208, 105 190, 152 190 Z"/>
+      <path d="M 360 190 C 315 190, 288 210, 289 248 C 290 296, 319 323, 362 323 C 405 323, 436 293, 436 246 C 436 208, 407 190, 360 190 Z"/>
+    </g>
+
+    <!-- Subtle metallic top-arc sheen on rims -->
+    <g fill="none" stroke="#FFF8EB" stroke-width="1.4" stroke-linecap="round" opacity="0.28">
+      <path d="M 102 204 C 118 193, 136 189, 156 189"/>
+      <path d="M 356 189 C 376 189, 394 193, 410 204"/>
+    </g>
+
+    <!-- Compact high-mounted temple lugs -->
+    <path d="M 60 222 L 80 222" fill="none" stroke="url(#frameMetal)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 432 222 L 452 222" fill="none" stroke="url(#frameMetal)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>
