@@ -4,6 +4,13 @@ All numbers below were measured end-to-end on pure-CPU ONNX (`0` PyTorch, `0` be
 
 ## Summary (`13,914` Pages, `0` Errors)
 
+<p align="center">
+  <img src="../assets/bhl-benchmark.svg" alt="BHL Historical Books Benchmark" width="860" />
+</p>
+<p align="center">
+  <img src="../assets/size-vs-accuracy.svg" alt="Efficiency Frontier: Model Parameters vs BHL Reading CER" width="860" />
+</p>
+
 | Benchmark | Pages | Scorer | PG-OCR `v2.2.0` | Key Published Baselines |
 |---|---:|---|---|---|
 | [`finebooks/bhl-impact-gt`](https://huggingface.co/datasets/loay/bhl-impact-gt-pg-ocr-v2) | 2,165 | Frozen `bhl-ocr-eval` (`norm=2026-11-30a`) | **`0.0257` body CER** (`0.0187` full-page) | `Chandra-OCR-2` `0.0213` · `PaddleOCR-VL-1.8` `0.0236` · `Granite Docling V2` `0.0302` · `LightOnOCR-3-4B` `0.0307` · `kraken PP-OCRv6` `0.0338` |
@@ -33,6 +40,13 @@ Per-volume (`raw`):
 Full 2,165-page outputs and scorecards are published at [`loay/bhl-impact-gt-pg-ocr-v2`](https://huggingface.co/datasets/loay/bhl-impact-gt-pg-ocr-v2) with tags `v2.0.0`, `v2.1.0`, and `v2.2.0`.
 
 ## Notes on Benchmark Quirks
+
+<p align="center">
+  <img src="../assets/arabic-misraj-benchmark.svg" alt="Arabic Document OCR — Misraj/Misraj-DocOCR MARS Score" width="860" />
+</p>
+<p align="center">
+  <img src="../assets/mdpbench-benchmark.svg" alt="17-Language MDPBench — Digital Scans vs All Pages" width="860" />
+</p>
 1. **`olmOCR-bench`:** PG-OCR preserves running headers/footers by default for archival fidelity (`headers_footers` tests strictly assert absence) and uses a display-box formula ONNX recognizer rather than inline `$...$` KaTeX math. Across the 4 non-math / non-header-strip splits (`baseline`, `long_tiny_text`, `multi_column`, `table_tests`), PG-OCR averages **`83.9%`**.
 2. **`DocAtlas-Bench`:** Unmodified `run_eval.py` scores are affected by two dataset-side ground-truth artifacts (`67.8%` of GT tables are split into `1x1` nested cells, and `97.1%` of tested RTL GT blocks are word-reversed).
 3. **`ParseBench-2` (`mini250`):** `v2.2.0` reaches **`65.11%`** overall (vs. `65.10%` `v2.1.0` / `65.09%` `v2.0.0` / `59.24%` `v1.0.4`).

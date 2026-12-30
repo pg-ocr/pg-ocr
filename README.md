@@ -83,6 +83,23 @@ All scores below come from unmodified official upstream scorers running pure-CPU
 - **`ParseBench-2` (`mini250`):** **`65.11%`** 5-dimension average (headings `96.38%`, layout `77.02%`, forms `69.75%`).
 - Full split breakdowns and methodology notes: **[`docs/benchmarks.md`](docs/benchmarks.md)**.
 
+### Visual Comparisons
+
+<p align="center">
+  <img src="assets/size-vs-accuracy.svg" alt="Efficiency Frontier: Model Parameters vs BHL Reading CER" width="880" />
+</p>
+<p align="center"><sub><strong>50–200× smaller on the Pareto frontier:</strong> PG-OCR v2.2.0 (47M / 51.5 MB CPU) sits directly between 15.9M CPU engines and 0.96B–5.3B GPU VLMs on all 2,165 pages of <code>finebooks/bhl-impact-gt</code>.</sub></p>
+
+<p align="center">
+  <img src="assets/arabic-misraj-benchmark.svg" alt="Arabic Document OCR — Misraj/Misraj-DocOCR MARS Score" width="880" />
+</p>
+<p align="center"><sub><strong>#1 pure-CPU on Arabic:</strong> Beats <code>absir-v1.1</code> (631M GPU), Azure AI Document Intelligence, <code>Dots.ocr</code> (3B GPU), <code>waraqa</code>, GPT-5, and <code>Qwen2.5-VL-32B</code> on unmodified <code>nuqta_score.py</code>.</sub></p>
+
+<p align="center">
+  <img src="assets/mdpbench-benchmark.svg" alt="17-Language MDPBench — Digital Scans vs All Pages" width="880" />
+</p>
+<p align="center"><sub><strong>Leading Digital scans across 17 languages:</strong> On clean 680p digital documents, PG-OCR scores <code>81.5</code> (ahead of <code>DeepSeek-OCR</code>, <code>LightOnOCR-2-1B</code>, <code>olmOCR-2</code>, and <code>GLM-OCR</code>); heavily warped smartphone photos pull the 2,720p average to <code>57.8</code>.</sub></p>
+
 ---
 
 ## Hybrid CPU → VLM Routing (`~7 ms/page`)
