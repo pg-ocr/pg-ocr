@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/pg-ocr-logo.svg" alt="Pretty Good OCR (PG-OCR)" width="520" />
+  <img src="https://raw.githubusercontent.com/pg-ocr/pg-ocr/main/assets/pg-ocr-logo.svg" alt="Pretty Good OCR (PG-OCR)" width="520" />
 </p>
 
 <h3 align="center"><em>"Prett-ay, prett-ay, prett-ay good OCR."</em></h3>
@@ -8,9 +8,9 @@
   <strong>Pure-CPU Apache-2.0 ONNX OCR across 20+ scripts — 21–54 MB recognizers, zero PyTorch, zero GPU required.</strong><br />
   <a href="https://huggingface.co/spaces/loay/pg-ocr-demo"><strong>Live CPU Demo</strong></a> &middot;
   <a href="https://huggingface.co/collections/loay/pretty-good-ocr-pg-ocr-v1"><strong>21 HF Repos</strong></a> &middot;
-  <a href="docs/benchmarks.md"><strong>Benchmarks</strong></a> &middot;
-  <a href="docs/models.md"><strong>All 20 Models</strong></a> &middot;
-  <a href="docs/architecture.md"><strong>Architecture</strong></a>
+  <a href="https://github.com/pg-ocr/pg-ocr/blob/main/docs/benchmarks.md"><strong>Benchmarks</strong></a> &middot;
+  <a href="https://github.com/pg-ocr/pg-ocr/blob/main/docs/models.md"><strong>All 20 Models</strong></a> &middot;
+  <a href="https://github.com/pg-ocr/pg-ocr/blob/main/docs/architecture.md"><strong>Architecture</strong></a>
 </p>
 
 ---
@@ -18,7 +18,7 @@
 **PG-OCR** runs full-page document OCR locally on standard CPUs via `onnxruntime` — turning scanned pages and PDFs into clean **Markdown, HTML5 tables, and LaTeX formulas** with **`0.0%` repetition loops**, a **10.96 MB multimodal reading-order reasoner**, and a **~7 ms/page quality router** for optional CPU-to-VLM escalation.
 
 <p align="center">
-  <img src="assets/bhl-benchmark.svg" alt="BHL Historical Books Benchmark — PG-OCR v2.2.0 reaches 0.0257 CER on pure CPU" width="880" />
+  <img src="https://raw.githubusercontent.com/pg-ocr/pg-ocr/main/assets/bhl-benchmark.svg" alt="BHL Historical Books Benchmark — PG-OCR v2.2.0 reaches 0.0257 CER on pure CPU" width="880" />
 </p>
 
 On all **2,165 pages** of [`finebooks/bhl-impact-gt`](https://huggingface.co/datasets/finebooks/bhl-impact-gt) (frozen `bhl-ocr-eval` scorer, unofficial local CPU run), the **51.5 MB** `pg-ocr-multilingual-v1` + `v2.2.0` runtime scores **`0.0257` body CER** (`0.0187` full-page, `98.13%` recall, `0.0%` loops) — **#1 pure-CPU** and **#3 overall** ahead of `Granite Docling V2 2B`, `LightOnOCR-3-4B`, `olmOCR-2` (`8.3B`), `GLM-OCR` (`1.3B`), and `Qwen3.5-9B` (`9.6B`).
@@ -81,22 +81,22 @@ All scores below come from unmodified official upstream scorers running pure-CPU
 | [`ahmedheakl/DocAtlas-Bench`](https://huggingface.co/datasets/ahmedheakl/DocAtlas-Bench) (`92` langs) | 5,575 | **`47.87` all** · **`52.38` (79 supported langs)** | `DeepSeek-OCR` `81.66` · `PaddleOCR-VL` `80.10` · `MinerU-2.5` `73.07` |
 
 - **`ParseBench-2` (`mini250`):** **`65.11%`** 5-dimension average (headings `96.38%`, layout `77.02%`, forms `69.75%`).
-- Full split breakdowns and methodology notes: **[`docs/benchmarks.md`](docs/benchmarks.md)**.
+- Full split breakdowns and methodology notes: **[`docs/benchmarks.md`](https://github.com/pg-ocr/pg-ocr/blob/main/docs/benchmarks.md)**.
 
 ### Visual Comparisons
 
 <p align="center">
-  <img src="assets/size-vs-accuracy.svg" alt="Efficiency Frontier: Model Parameters vs BHL Reading CER" width="880" />
+  <img src="https://raw.githubusercontent.com/pg-ocr/pg-ocr/main/assets/size-vs-accuracy.svg" alt="Efficiency Frontier: Model Parameters vs BHL Reading CER" width="880" />
 </p>
 <p align="center"><sub><strong>50–200× smaller on the Pareto frontier:</strong> PG-OCR v2.2.0 (47M / 51.5 MB CPU) sits directly between 15.9M CPU engines and 0.96B–5.3B GPU VLMs on all 2,165 pages of <code>finebooks/bhl-impact-gt</code>.</sub></p>
 
 <p align="center">
-  <img src="assets/arabic-misraj-benchmark.svg" alt="Arabic Document OCR — Misraj/Misraj-DocOCR MARS Score" width="880" />
+  <img src="https://raw.githubusercontent.com/pg-ocr/pg-ocr/main/assets/arabic-misraj-benchmark.svg" alt="Arabic Document OCR — Misraj/Misraj-DocOCR MARS Score" width="880" />
 </p>
 <p align="center"><sub><strong>#1 pure-CPU on Arabic:</strong> Beats <code>absir-v1.1</code> (631M GPU), Azure AI Document Intelligence, <code>Dots.ocr</code> (3B GPU), <code>waraqa</code>, GPT-5, and <code>Qwen2.5-VL-32B</code> on unmodified <code>nuqta_score.py</code>. Also shown: optional GPU escalation VLM fine-tunes by loay — <a href="https://huggingface.co/loay/Arabic-OCR-LightOnOCR-3-0.8B"><code>Arabic-OCR-LightOnOCR-3-0.8B</code></a> (<code>73.98</code> MARS) and <a href="https://huggingface.co/loay/Arabic-OCR-Nemotron-3.5-Parse"><code>Arabic-OCR-Nemotron-3.5-Parse</code></a> (<code>69.87</code> MARS).</sub></p>
 
 <p align="center">
-  <img src="assets/mdpbench-benchmark.svg" alt="17-Language MDPBench — Digital Scans vs All Pages" width="880" />
+  <img src="https://raw.githubusercontent.com/pg-ocr/pg-ocr/main/assets/mdpbench-benchmark.svg" alt="17-Language MDPBench — Digital Scans vs All Pages" width="880" />
 </p>
 <p align="center"><sub><strong>Leading Digital scans across 17 languages:</strong> On clean 680p digital documents, PG-OCR scores <code>81.5</code> (ahead of <code>DeepSeek-OCR</code>, <code>LightOnOCR-2-1B</code>, <code>olmOCR-2</code>, and <code>GLM-OCR</code>); heavily warped smartphone photos pull the 2,720p average to <code>57.8</code>.</sub></p>
 
@@ -120,7 +120,7 @@ else:
     text = ocr.read_page("scan.jpg").markdown
 ```
 
-See **[`docs/hybrid-vlm-routing.md`](docs/hybrid-vlm-routing.md)** for batching and threshold tuning.
+See **[`docs/hybrid-vlm-routing.md`](https://github.com/pg-ocr/pg-ocr/blob/main/docs/hybrid-vlm-routing.md)** for batching and threshold tuning.
 
 ---
 
@@ -131,7 +131,7 @@ Use `-m <key>` in CLI or `PGOCR("<key>")` in Python:
 - **Universal & Major Scripts:** `multilingual` (17 scripts, zero lang hints, `51.5 MB`), `latin` (`21.6 MB`), `cjk` (ZH/JA/KO + vertical `tategaki`, `54.2 MB`), `arabic` (`21.5 MB`), `persian` / `fa` (`21.5 MB`), `urdu` (`21.6 MB`), `urdu-large` (`51.2 MB`), `hebrew` (`21.5 MB`), `cyrillic` (`21.5 MB`), `greek` (`21.6 MB`)
 - **South & Southeast Asian + Ethiopic:** `devanagari` (HI/MR/SA, `21.6 MB`), `bengali` (`21.5 MB`), `tamil` (`21.5 MB`), `telugu` (`21.5 MB`), `kannada` (`21.5 MB`), `malayalam` (`21.5 MB`), `thai` (`21.5 MB`), `burmese` (`21.5 MB`), `khmer` (`21.5 MB`), `amharic` (`21.6 MB`)
 
-Full table with FP16 sizes, script directions, and extras: **[`docs/models.md`](docs/models.md)**.
+Full table with FP16 sizes, script directions, and extras: **[`docs/models.md`](https://github.com/pg-ocr/pg-ocr/blob/main/docs/models.md)**.
 
 ---
 
@@ -152,6 +152,6 @@ Full table with FP16 sizes, script directions, and extras: **[`docs/models.md`](
 
 ## License & Credits
 
-Independent open-source project by **[loay](https://huggingface.co/loay)**, released under **[Apache-2.0](LICENSE)** (see [`NOTICE`](NOTICE) for upstream open-source runtime architecture attributions: PP-DocLayoutV4, TableFormerV2, SLANet+, RT-DETRv2, and `timm`).
+Independent open-source project by **[loay](https://huggingface.co/loay)**, released under **[Apache-2.0](https://github.com/pg-ocr/pg-ocr/blob/main/LICENSE)** (see [`NOTICE`](https://github.com/pg-ocr/pg-ocr/blob/main/NOTICE) for upstream open-source runtime architecture attributions: PP-DocLayoutV4, TableFormerV2, SLANet+, RT-DETRv2, and `timm`).
 
 Feedback, bug reports, and edge-case scans are welcome in [GitHub Issues](https://github.com/pg-ocr/pg-ocr/issues) or the [Hugging Face Community tab](https://huggingface.co/loay/pg-ocr-shared-v1/discussions).

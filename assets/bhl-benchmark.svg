@@ -83,11 +83,11 @@
   <text x="804" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#334155">0.0704</text>
 
   <!-- Legend -->
-  <rect x="270" y="473" width="12" height="12" rx="2" fill="#2563eb"/>
-  <text x="288" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">PG-OCR (Pure CPU)</text>
-  <rect x="418" y="473" width="12" height="12" rx="2" fill="#64748b"/>
-  <text x="436" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">Other CPU Engines</text>
-  <rect x="562" y="473" width="12" height="12" rx="2" fill="#94a3b8"/>
-  <text x="580" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">GPU VLMs (0.96B–9.6B)</text>
+  <rect x="36" y="473" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="54" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">PG-OCR (Pure CPU)</text>
+  <rect x="176" y="473" width="12" height="12" rx="2" fill="#64748b"/>
+  <text x="194" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">Other CPU Engines</text>
+  <rect x="318" y="473" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="336" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" fill="#334155">GPU VLMs (0.96B–9.6B)</text>
   <text x="884" y="483" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" fill="#64748b" text-anchor="end">board-2026-12-15 · unofficial PG-OCR local run</text>
 </svg>
