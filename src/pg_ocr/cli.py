@@ -68,6 +68,8 @@ def _cmd_download(argv: list[str]) -> int:
     ap.add_argument("--no-page-flags", action="store_true")
     ap.add_argument("--no-reasoner", action="store_true")
     ap.add_argument("--shared-dir", default=None)
+    ap.add_argument("--model-revision", default=None, help="Pin recognizer model HF revision (branch, tag, or commit SHA)")
+    ap.add_argument("--shared-revision", default=None, help="Pin pg-ocr-shared-v1 HF revision (default: v2.2.0)")
     ap.add_argument("--cache-dir", default=None)
     args = ap.parse_args(argv)
 
@@ -75,12 +77,18 @@ def _cmd_download(argv: list[str]) -> int:
         ap.error("--shared-only and --model-only are mutually exclusive.")
 
     if not args.shared_only and not args.flags_only:
-        mp = download_model(args.model, precision=args.precision, cache_dir=args.cache_dir)
+        mp = download_model(
+            args.model,
+            precision=args.precision,
+            revision=args.model_revision,
+            cache_dir=args.cache_dir,
+        )
         print(f"model:  {mp}")
 
     if not args.model_only:
         sp = download_shared(
             shared_dir=args.shared_dir,
+            revision=args.shared_revision,
             cache_dir=args.cache_dir,
             flags_only=args.flags_only,
             layout_backend=args.layout_backend,
@@ -118,6 +126,8 @@ def _build_read_parser() -> argparse.ArgumentParser:
     ap.add_argument("--no-reasoner", action="store_true")
     ap.add_argument("--strip-furniture", action="store_true", help="Omit running page headers and footers")
     ap.add_argument("--shared-dir", default=None, help="Local pg-ocr-shared-v1 directory override")
+    ap.add_argument("--model-revision", default=None, help="Pin recognizer model HF revision (branch, tag, or commit SHA)")
+    ap.add_argument("--shared-revision", default=None, help="Pin pg-ocr-shared-v1 HF revision (default: v2.2.0)")
     ap.add_argument("--cache-dir", default=None, help="Hugging Face cache directory override")
     ap.add_argument("--offline", action="store_true", help="Use only cached local weights (no network)")
     ap.add_argument("-o", "--output", default=None, help="Output file (single input) or directory (multiple)")
@@ -153,6 +163,8 @@ def _cmd_read(argv: list[str]) -> int:
         strip_furniture=args.strip_furniture,
         cjk_orientation=args.cjk_orientation,
         shared_dir=args.shared_dir,
+        shared_revision=args.shared_revision,
+        model_revision=args.model_revision,
         cache_dir=args.cache_dir,
         local_files_only=args.offline,
     )

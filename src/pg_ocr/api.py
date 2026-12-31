@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import time
 from dataclasses import asdict, dataclass, field
@@ -97,16 +96,14 @@ def _to_rgb_pil(image: ImageInput) -> tuple[Image.Image, str | None]:
     raise TypeError(f"Unsupported image input type: {type(image).__name__}")
 
 
-def _load_cjk_postproc(model_dir: Path) -> Any | None:
-    pp_path = model_dir / "cjk_postproc.py"
-    if not pp_path.is_file():
-        return None
-    spec = importlib.util.spec_from_file_location("_pg_ocr_cjk_postproc", pp_path)
-    if spec is None or spec.loader is None:
-        return None
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+def _resolve_cjk_postproc(cfg: dict[str, Any]) -> Any | None:
+    """Return the vendored CJK post-processor module when enabled by model config."""
+    lang = str(cfg.get("lang") or cfg.get("script") or "").strip().lower()
+    if cfg.get("postproc") == "cjk_postproc.py" or lang == "cjk":
+        from pg_ocr import cjk_postproc
+
+        return cjk_postproc
+    return None
 
 
 def load_line_reader(
@@ -266,6 +263,7 @@ class PGOCR:
         shared_dir: str | Path | None = None,
         shared_repo: str | None = None,
         shared_revision: str | None = None,
+        model_revision: str | None = None,
         cache_dir: str | Path | None = None,
         local_files_only: bool = False,
     ) -> None:
@@ -295,6 +293,7 @@ class PGOCR:
         self.shared_dir = Path(shared_dir).expanduser().resolve() if shared_dir else None
         self.shared_repo = shared_repo
         self.shared_revision = shared_revision
+        self.model_revision = model_revision
         self.cache_dir = Path(cache_dir).expanduser().resolve() if cache_dir else None
         self.local_files_only = bool(local_files_only)
 
@@ -311,6 +310,7 @@ class PGOCR:
             self._model_dir = download_model(
                 self.model,
                 precision=self.precision,
+                revision=self.model_revision,
                 cache_dir=self.cache_dir,
                 local_files_only=self.local_files_only,
             )
@@ -325,7 +325,7 @@ class PGOCR:
                 decode=self.decode,
                 num_threads=self.num_threads,
             )
-            self._cjk_postproc = _load_cjk_postproc(mdir)
+            self._cjk_postproc = _resolve_cjk_postproc(self._cfg)
         return self._reader
 
     def _ensure_flags_router(self) -> Any:
@@ -384,7 +384,7 @@ class PGOCR:
             self._reader = reader
             self._cfg = cfg
             if self._cjk_postproc is None:
-                self._cjk_postproc = _load_cjk_postproc(mdir)
+                self._cjk_postproc = _resolve_cjk_postproc(self._cfg)
         return self._pipeline
 
     def inspect_flags(self, image: ImageInput) -> tuple[dict[str, bool], dict[str, float]]:
@@ -426,7 +426,7 @@ class PGOCR:
             orient_info = self._cjk_postproc.detect_cjk_orientation_v2(
                 gray, pipe.line_det, reader=reader, orientation=orient_pref
             )
-            if orient_info.get("orientation") == "vertical":
+            if str(orient_info.get("orientation") or "").startswith("vertical"):
                 work_img = orient_info["work_image"]
                 wh, ww = work_img.shape[:2]
                 crops: list[Image.Image] = []

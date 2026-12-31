@@ -2,6 +2,22 @@
 
 All notable changes to the `pg-ocr` Python package and shared ONNX runtime are documented here.
 
+## [2.2.1] - 2026-12-31
+
+Hotfix release addressing issues reported in an independent audit by `3li.si` (pure-CPU runtime weights remain at `pg-ocr-shared-v1` tag `v2.2.0`).
+
+### Fixed
+- **Urgent RTL diacritics compatibility with `python-bidi 0.7.0`:**
+  - Pinned `python-bidi>=0.6.0,<0.7` in `pyproject.toml` so Python 3.11+ installs resolve `0.6.12` (before UAX #9 Rule L3 changed combining-mark visual ordering).
+  - Updated `logical_to_visual`, `visual_to_logical`, and margin alignment in `ctc_model.py` to detect Rule L3 at runtime and translate combining-mark clusters symmetrically so RTL diacritics round-trip correctly on **both** `python-bidi 0.6.x` and `0.7.x`. Added debug logging when round-trip verification fails.
+- **Page-level Perso-Arabic variant fallback (letters only):** Added `detect_perso_arabic_page_variant()` in `script_postproc.py` and applied it in `OnnxLineReader.read_lines_with_confidence()` when a page unambiguously commits to Arabic, Persian, or Urdu — resolving stray Persian `ک` on short Arabic lines lacking `ة`/`ى` without touching digits or mixed-script pages.
+- **Vendored `cjk_postproc.py` (security hygiene):** Bundled `src/pg_ocr/cjk_postproc.py` directly in the package, removed dynamic `importlib` / `exec_module` loading of model-repo `.py` files from `api.py`, and removed `*.py` patterns from `model_allow_patterns()` in `hub.py`.
+- **CJK vertical orientation dispatch:** Fixed `PGOCR.read_page()` to match `vertical_rot90ccw` via `.startswith("vertical")`.
+
+### Added
+- `model_revision` parameter on `PGOCR(...)` and `--model-revision` / `--shared-revision` flags on the CLI (`pg-ocr` and `pg-ocr download`) for pinning Hugging Face recognizer revisions.
+- Regression test suite `tests/test_bidi_and_postproc.py` covering Arabic diacritics, shadda+haraka, Hebrew niqqud, mixed RTL/numbers/brackets, ZWNJ, page-level Perso-Arabic fallback, digit preservation, and vendored `cjk_postproc`.
+
 ## [2.2.0] - 2026-12-30
 
 First standalone `pg-ocr` Python package and CLI release (`pip install pg-ocr` / `uvx pg-ocr`), bundling the verified **PG-OCR Shared Pure-CPU Runtime `v2.2.0`**.

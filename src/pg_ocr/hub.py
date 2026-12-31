@@ -314,8 +314,6 @@ def model_allow_patterns(precision: str = "int8") -> list[str]:
         "surface_freq.tsv.gz",
         "charlm6.npz",
         "sa_charlm6.npz",
-        "script_postproc.py",
-        "cjk_postproc.py",
     ]
 
 

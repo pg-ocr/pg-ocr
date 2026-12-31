@@ -17,6 +17,7 @@ Strict safety guarantees:
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 import re
 import unicodedata
 
@@ -347,6 +348,46 @@ def _detect_perso_arabic_variant(text: str, lang_hint: str | None = None) -> str
     if n_ar_ky >= 2 and n_ar_ky > n_fa_ky and n_urdu_excl == 0 and n_perso_excl == 0:
         return "ar"
 
+    return None
+
+
+def detect_perso_arabic_page_variant(lines: Sequence[str]) -> str | None:
+    """Infer an unambiguous page-level Perso-Arabic variant (`"ar"`, `"fa"`, or `"ur"`).
+
+    Only returns a variant when the whole page strongly commits to one script variant with
+    zero conflicting exclusive markers, so mixed Arabic/Persian/Urdu pages are never altered.
+    Never modifies digits.
+    """
+    n_urdu_excl = 0
+    n_perso_excl = 0
+    n_ar_strong = 0
+    n_ar_ky = 0
+    n_fa_ky = 0
+    non_heh_urdu = 0
+
+    for line in lines:
+        if not line or not _has_arabic_block(line):
+            continue
+        for ch in line:
+            if ch in _URDU_EXCLUSIVE:
+                n_urdu_excl += 1
+                if ch != _UR_HEH:
+                    non_heh_urdu += 1
+            elif ch in _PERSO_EXCLUSIVE:
+                n_perso_excl += 1
+            elif ch in _ARABIC_STRONG:
+                n_ar_strong += 1
+            elif ch in (_AR_KAF, _AR_YEH):
+                n_ar_ky += 1
+            elif ch in (_FA_KAF, _FA_YEH):
+                n_fa_ky += 1
+
+    if (n_ar_strong >= 2 or (n_ar_strong >= 1 and n_ar_ky >= 2)) and n_urdu_excl == 0 and n_perso_excl == 0:
+        return "ar"
+    if (n_perso_excl >= 2 or (n_perso_excl >= 1 and n_fa_ky >= 2)) and non_heh_urdu == 0 and n_ar_strong == 0:
+        return "fa"
+    if non_heh_urdu >= 2 and n_ar_strong == 0:
+        return "ur"
     return None
 
 

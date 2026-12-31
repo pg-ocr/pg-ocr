@@ -86,6 +86,9 @@ def test_model_allow_patterns_precision() -> None:
     assert "model_fp16.onnx" in fp16_pats
     assert "model_int8.onnx" not in fp16_pats
 
+    assert not any(p.endswith(".py") for p in int8_pats)
+    assert not any(p.endswith(".py") for p in fp16_pats)
+
     with pytest.raises(ValueError, match="precision"):
         hub.model_allow_patterns("bf16")
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pg-ocr"
-version = "2.2.0"
+version = "2.2.1"
 description = "Pretty Good OCR: pure-CPU Apache-2.0 ONNX OCR (21–54 MB, zero PyTorch) across 20+ scripts with layout analysis, reading-order reasoning, HTML5 tables, and LaTeX formulas."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -50,7 +50,7 @@ dependencies = [
     "numpy>=1.24.0",
     "opencv-python-headless>=4.8.0",
     "Pillow>=10.0.0",
-    "python-bidi>=0.6.0",
+    "python-bidi>=0.6.0,<0.7",
     "huggingface-hub>=0.24.0",
     "pypdfium2>=4.20.0",
 ]
@@ -101,6 +101,7 @@ target-version = "py310"
 line-length = 110
 extend-exclude = [
     "src/pg_ocr/charlm6.py",
+    "src/pg_ocr/cjk_postproc.py",
     "src/pg_ocr/cpu_page_pipeline.py",
     "src/pg_ocr/ctc_beam_decoder.py",
     "src/pg_ocr/ctc_model.py",

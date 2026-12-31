@@ -8,6 +8,7 @@ search, and pluggable lexicon / character-LM rescorers.
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 import unicodedata
@@ -109,6 +110,90 @@ def _bidi_display_safe(
         return _reverse_with_ltr_islands(clean) if base_dir == "R" else clean
 
 
+@lru_cache(maxsize=1)
+def _bidi_has_rule_l3() -> bool:
+    """Return True when the installed `python-bidi` keeps NSM marks after their RTL base (UAX #9 Rule L3, >=0.7.0)."""
+    from bidi.algorithm import get_display
+
+    return get_display("\u0643\u064e", base_dir="R") == "\u0643\u064e"
+
+
+def _visual_06_to_07_rtl_nsm(text: str) -> str:
+    """Convert `python-bidi 0.6.x` visual RTL mark order (`[m_k..m_1, b]`) to `0.7.x` Rule L3 order (`[b, m_1..m_k]`)."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if unicodedata.bidirectional(text[i]) == "NSM":
+            j = i
+            while j < n and unicodedata.bidirectional(text[j]) == "NSM":
+                j += 1
+            if j < n and unicodedata.bidirectional(text[j]) in ("R", "AL"):
+                out.append(text[j])
+                out.extend(reversed(text[i:j]))
+                i = j + 1
+                continue
+            out.extend(text[i:j])
+            i = j
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
+def _visual_06_to_07_rtl_nsm_with_margins(
+    text: str, margins: Sequence[float]
+) -> tuple[str, list[float]]:
+    """Same conversion as `_visual_06_to_07_rtl_nsm`, keeping per-character margins aligned."""
+    out_chars: list[str] = []
+    out_margins: list[float] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if unicodedata.bidirectional(text[i]) == "NSM":
+            j = i
+            while j < n and unicodedata.bidirectional(text[j]) == "NSM":
+                j += 1
+            if j < n and unicodedata.bidirectional(text[j]) in ("R", "AL"):
+                out_chars.append(text[j])
+                out_margins.append(margins[j])
+                for k in range(j - 1, i - 1, -1):
+                    out_chars.append(text[k])
+                    out_margins.append(margins[k])
+                i = j + 1
+                continue
+            for k in range(i, j):
+                out_chars.append(text[k])
+                out_margins.append(margins[k])
+            i = j
+        else:
+            out_chars.append(text[i])
+            out_margins.append(margins[i])
+            i += 1
+    return "".join(out_chars), out_margins
+
+
+def _visual_07_to_06_rtl_nsm(text: str) -> str:
+    """Convert `python-bidi 0.7.x` Rule L3 visual RTL mark order (`[b, m_1..m_k]`) to `0.6.x` order (`[m_k..m_1, b]`)."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if unicodedata.bidirectional(ch) in ("R", "AL"):
+            j = i + 1
+            while j < n and unicodedata.bidirectional(text[j]) == "NSM":
+                j += 1
+            if j > i + 1:
+                out.extend(reversed(text[i + 1 : j]))
+                out.append(ch)
+                i = j
+                continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 def logical_to_visual(
     text: str, direction: str, keep_zwnj: bool = False, keep_zwj: bool = False
 ) -> str:
@@ -117,7 +202,10 @@ def logical_to_visual(
     if direction not in ("rtl", "auto") or not text or not _has_rtl_chars(text):
         return text
     base_dir = "R" if (direction == "rtl" or _is_rtl_dominant(text)) else "L"
-    return _bidi_display_safe(text, base_dir=base_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj)
+    out = _bidi_display_safe(text, base_dir=base_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj)
+    if _bidi_has_rule_l3():
+        out = _visual_07_to_06_rtl_nsm(out)
+    return out
 
 
 def visual_to_logical(
@@ -130,9 +218,10 @@ def visual_to_logical(
 
     primary_dir = "R" if (direction == "rtl" or _is_rtl_dominant(norm)) else "L"
     alt_dir = "L" if primary_dir == "R" else "R"
+    bidi_in = _visual_06_to_07_rtl_nsm(norm) if _bidi_has_rule_l3() else norm
 
     c1 = normalize_logical_line(
-        _bidi_display_safe(norm, base_dir=primary_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj),
+        _bidi_display_safe(bidi_in, base_dir=primary_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj),
         keep_zwnj=keep_zwnj,
         keep_zwj=keep_zwj,
     )
@@ -145,12 +234,13 @@ def visual_to_logical(
         if logical_to_visual(c2, direction, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj) == norm:
             return c2
     c3 = normalize_logical_line(
-        _bidi_display_safe(norm, base_dir=alt_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj),
+        _bidi_display_safe(bidi_in, base_dir=alt_dir, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj),
         keep_zwnj=keep_zwnj,
         keep_zwj=keep_zwj,
     )
     if logical_to_visual(c3, direction, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj) == norm:
         return c3
+    logging.getLogger(__name__).debug("visual_to_logical round-trip mismatch for %r (dir=%s)", norm, direction)
     return c1
 
 
@@ -235,11 +325,15 @@ def _visual_margins_to_logical(
     if line_margins is None or not _has_rtl_chars(line):
         return line_margins
     base_dir = "R" if (direction == "rtl" or _is_rtl_dominant(line)) else "L"
-    shown, order = _trace_bidi_display(line, base_dir, keep_zwnj, keep_zwj)
+    if _bidi_has_rule_l3():
+        line_work, line_margins_work = _visual_06_to_07_rtl_nsm_with_margins(line, line_margins)
+    else:
+        line_work, line_margins_work = line, line_margins
+    shown, order = _trace_bidi_display(line_work, base_dir, keep_zwnj, keep_zwj)
     if normalize_logical_line(shown, keep_zwnj=keep_zwnj, keep_zwj=keep_zwj) == logical:
-        return _carry_margins(shown, [line_margins[i] for i in order], logical)
+        return _carry_margins(shown, [line_margins_work[i] for i in order], logical)
     shown, order = _trace_bidi_display(logical, base_dir, keep_zwnj, keep_zwj)
-    return [m for _, m in sorted(zip(order, line_margins))] if shown == line else None
+    return [m for _, m in sorted(zip(order, line_margins_work))] if shown == line_work else None
 
 
 @dataclass
@@ -612,4 +706,21 @@ class OnnxLineReader:
                 out_txt[orig_idx] = txt
                 out_conf[orig_idx] = conf
         n = len(imgs)
-        return [out_txt[i] for i in range(n)], [out_conf[i] for i in range(n)]
+        texts = [out_txt[i] for i in range(n)]
+        confs = [out_conf[i] for i in range(n)]
+        if self._postproc_fn is not None and self.postproc_lang_hint is None and len(texts) >= 2:
+            from pg_ocr.script_postproc import (
+                _detect_perso_arabic_variant,
+                _has_arabic_block,
+                detect_perso_arabic_page_variant,
+            )
+
+            page_pa = detect_perso_arabic_page_variant(texts)
+            if page_pa is not None:
+                texts = [
+                    self._postproc_fn(t, lang_hint=page_pa)
+                    if (_has_arabic_block(t) and _detect_perso_arabic_variant(t) is None)
+                    else t
+                    for t in texts
+                ]
+        return texts, confs

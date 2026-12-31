@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 
 from pg_ocr.api import PGOCR, DocumentResult, PageResult, load_line_reader, load_page_pipeline
 from pg_ocr.charlm6 import CharLM6Rescorer, HybridSurfaceCharLMRescorer, ScriptCharLM6
